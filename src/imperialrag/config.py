@@ -11,7 +11,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     corpus_dir: Path = PROJECT_ROOT / "data" / "samples" / "1689_crimean.txt"
     llm_base_url: str = "http://localhost:11434/v1"
-    llm_model: str = "qwen2.5:7b-instruct-q4_K_M"
+    llm_model: str = "qwen2.5:3b-instruct-q4_K_M"
     llm_api_key: str = ""
     llm_timeout: float = 120.0
     embedding_backend: str = "hash"

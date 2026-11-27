@@ -108,7 +108,7 @@ class ExtractiveLLM:
                     best_density = density
                     best_matches = matches
                     best_number = number
-                    best_sentence = sentence
+                    best_sentence = sentence.strip()
 
         coverage = best_matches / max(1, len(question_tokens))
         if best_matches == 0 or coverage < 0.2:

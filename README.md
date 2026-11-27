@@ -39,11 +39,21 @@ flowchart LR
 cd D:\Projects\imperial-law-rag
 python -m pip install -e ".[dev]"
 python -m pytest -q
+python scripts/poc.py --offline
 python scripts/demo.py
-python scripts/ask.py "Что сделали с крымскими людьми за Белозеркой?" --offline --modern
 ```
 
-Демо работает без GPU: hash-эмбеддер и экстрактивная заглушка вместо LLM.
+Для проверки концепта с живой моделью:
+
+```powershell
+ollama pull qwen2.5:3b-instruct-q4_K_M
+$env:LLM_BASE_URL="http://localhost:11434/v1"
+$env:LLM_MODEL="qwen2.5:3b-instruct-q4_K_M"
+python scripts/poc.py
+```
+
+`poc.py` проверяет три вещи: находит фрагмент, отвечает с цитатой и честно
+отказывается, когда ответа в тексте нет. Qdrant и bge-m3 для этого не нужны.
 
 ## Корпус
 

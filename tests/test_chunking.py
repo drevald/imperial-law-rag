@@ -32,3 +32,9 @@ def test_article_markers_split_chunks():
     chunks = chunk_page(page)
     assert [chunk.article for chunk in chunks] == ["12", "13"]
     assert all(chunk.page == 2 for chunk in chunks)
+
+
+def test_broken_word_is_repaired():
+    page = Page(volume="vol", page=1, text="Царскаго Величе. ства подданнаго")
+    chunks = chunk_page(page)
+    assert "Величества" in chunks[0].text

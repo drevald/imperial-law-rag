@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from typing import Protocol
 
 import numpy as np
@@ -76,5 +77,5 @@ def build_embedder(name: str) -> Embedder:
     if name in {"hash", "offline"}:
         return HashEmbedder()
     if name in {"bge-m3", "bge"}:
-        return BGEM3Embedder()
+        return BGEM3Embedder(device=os.environ.get("EMBEDDING_DEVICE") or None)
     raise ValueError(f"Неизвестный эмбеддер: {name}")

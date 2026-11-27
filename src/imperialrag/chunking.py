@@ -8,6 +8,12 @@ from .models import Chunk, Page
 
 _ARTICLE = re.compile(r"^\s*(?:Ст\.|Статья)\s*([0-9]+[а-яА-Я]?)\b", re.IGNORECASE)
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
+# OCR иногда рвёт слово точкой: «Величе. ства». Склеиваем, если дальше строчная.
+_BROKEN_WORD = re.compile(r"([А-Яа-яЁёѢѣІіѲѳѴѵ]{3,})\.\s+([а-яёѣіѳѵ]{2,5})\b")
+
+
+def repair_broken_words(text: str) -> str:
+    return _BROKEN_WORD.sub(r"\1\2", text)
 
 
 def _split_long(line: str, max_chars: int) -> list[str]:
@@ -22,11 +28,23 @@ def _split_long(line: str, max_chars: int) -> list[str]:
     return parts
 
 
+def _word_tail(text: str, overlap: int) -> str:
+    """Перекрытие с началом на границе слова, а не с обрубка."""
+    if overlap <= 0:
+        return ""
+    tail = text[-overlap:]
+    space = tail.find(" ")
+    if space == -1:
+        return ""
+    return tail[space + 1:].lstrip()
+
+
 def chunk_page(page: Page, max_chars: int = 1000, overlap: int = 150) -> list[Chunk]:
     chunks: list[Chunk] = []
     article: str | None = None
     current = ""
     index = 0
+    text_source = repair_broken_words(page.text)
 
     def flush() -> None:
         nonlocal current, index
@@ -46,7 +64,7 @@ def chunk_page(page: Page, max_chars: int = 1000, overlap: int = 150) -> list[Ch
         index += 1
         current = ""
 
-    for raw_line in page.text.splitlines():
+    for raw_line in text_source.splitlines():
         line = raw_line.strip()
         if not line:
             continue
@@ -61,7 +79,7 @@ def chunk_page(page: Page, max_chars: int = 1000, overlap: int = 150) -> list[Ch
         for part in _split_long(line, max_chars):
             if current and len(current) + len(part) + 1 > max_chars:
                 flush()
-                tail = current[-overlap:].lstrip() if overlap else ""
+                tail = _word_tail(current, overlap)
                 candidate = f"{tail} {part}".strip()
                 current = candidate if len(candidate) <= max_chars else part
             else:
