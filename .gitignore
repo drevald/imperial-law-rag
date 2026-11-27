@@ -5,4 +5,6 @@ __pycache__/
 .env
 work/
 data/pages/
+data/vol*/
+docs/*.pdf
 eval-results.json

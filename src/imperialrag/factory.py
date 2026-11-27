@@ -8,6 +8,7 @@ from pathlib import Path
 from .chunking import chunk_page
 from .config import Settings, load_settings
 from .embeddings import build_embedder
+from .io import read_text, split_pages
 from .llm import ExtractiveLLM, LLM, OpenAICompatLLM
 from .models import Chunk, Page
 from .pipeline import RAGPipeline
@@ -15,9 +16,18 @@ from .retrieval import HybridRetriever
 from .store import InMemoryStore, QdrantStore
 
 
+def _page_number(name: str, fallback: int) -> int:
+    match = re.search(r"(\d+)\s*$", name)
+    return int(match.group(1)) if match else fallback
+
+
 def load_pages(path: Path) -> list[Page]:
     if path.is_file():
-        return [Page(volume=path.stem, page=1, text=path.read_text(encoding="utf-8"))]
+        parts = split_pages(read_text(path))
+        return [
+            Page(volume=path.stem, page=number, text=text)
+            for number, text in enumerate(parts, start=1)
+        ]
 
     files = sorted(path.glob("page-*.txt")) or sorted(path.glob("*.txt"))
     if not files:
@@ -26,11 +36,10 @@ def load_pages(path: Path) -> list[Page]:
     volume = path.name
     pages: list[Page] = []
     for index, file in enumerate(files, start=1):
-        match = re.search(r"(?:page|стр)[-_ ]?(\d+)", file.stem, re.IGNORECASE)
-        page_number = int(match.group(1)) if match else index
-        pages.append(
-            Page(volume=volume, page=page_number, text=file.read_text(encoding="utf-8"))
-        )
+        parts = split_pages(read_text(file))
+        base = _page_number(file.stem, index)
+        for offset, text in enumerate(parts):
+            pages.append(Page(volume=volume, page=base + offset, text=text))
     return pages
 
 

@@ -35,6 +35,8 @@ _TRANSLATION = str.maketrans(
     }
 )
 
+_INVISIBLE = {ord(ch): None for ch in "\u00ad\u200b\u200c\u200d\ufeff"}
+
 # В «Госѵдарь» ѵ читается как «у», в грецизмах — как «и». Исключение важнее общего правила.
 _GOSUDAR = re.compile(r"(?i)госѵдар")
 
@@ -61,6 +63,7 @@ def dehyphenate(text: str) -> str:
 
 
 def normalize_old_orthography(text: str) -> str:
+    text = text.translate(_INVISIBLE)
     text = _GOSUDAR.sub(_fix_gosudar, text)
     text = text.translate(_TRANSLATION)
     text = _HARD_SIGN.sub("", text)
@@ -68,7 +71,8 @@ def normalize_old_orthography(text: str) -> str:
 
 
 def normalize_for_index(text: str) -> str:
-    """Мягкая нормализация: переносы, регистр, ё, пробелы."""
+    """Мягкая нормализация: невидимые символы, переносы, регистр, ё, пробелы."""
+    text = text.translate(_INVISIBLE)
     text = dehyphenate(text)
     text = normalize_old_orthography(text)
     text = text.replace("ё", "е").replace("Ё", "Е").lower()

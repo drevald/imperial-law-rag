@@ -5,7 +5,7 @@ from __future__ import annotations
 from .embeddings import Embedder
 from .models import Chunk, RetrievedChunk
 from .normalize import normalize_for_index
-from .sparse import BM25
+from .sparse import BM25, tokenize
 from .store import InMemoryStore, QdrantStore
 
 
@@ -42,6 +42,7 @@ class HybridRetriever:
 
         sparse = self.bm25.search(normalized, self.sparse_pool, allow=allow)
 
+        query_terms = set(tokenize(normalized))
         fused: dict[str, dict] = {}
         for rank, (chunk, _) in enumerate(dense):
             entry = fused.setdefault(
@@ -60,10 +61,17 @@ class HybridRetriever:
             entry["rrf"] += 1.0 / (self.rrf_k + rank + 1)
             entry["sparse_rank"] = rank + 1
 
+        for entry in fused.values():
+            chunk_terms = set(tokenize(entry["chunk"].embed_text))
+            coverage = len(query_terms & chunk_terms) / max(1, len(query_terms))
+            entry["coverage"] = coverage
+            # Если чанк содержит все слова запроса — это сильный сигнал для точных имён.
+            entry["boost"] = 1 + 0.5 * coverage + (1.0 if coverage >= 0.999 else 0.0)
+
         ordered = sorted(
             fused.values(),
             key=lambda item: (
-                -item["rrf"],
+                -item["rrf"] * item["boost"],
                 item["dense_rank"] or 10**6,
                 item["sparse_rank"] or 10**6,
             ),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 import pytest
 
 from imperialrag.factory import build_pipeline
@@ -7,7 +9,13 @@ from imperialrag.factory import build_pipeline
 
 @pytest.fixture(scope="session")
 def built():
-    return build_pipeline(offline=True)
+    # Тесты должны работать на sample, даже если в оболочке выставлен CORPUS_DIR.
+    previous = os.environ.pop("CORPUS_DIR", None)
+    try:
+        return build_pipeline(offline=True)
+    finally:
+        if previous is not None:
+            os.environ["CORPUS_DIR"] = previous
 
 
 @pytest.fixture(scope="session")

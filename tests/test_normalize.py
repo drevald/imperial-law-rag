@@ -38,6 +38,11 @@ def test_dehyphenation():
     assert dehyphenate("по-русски") == "по-русски"
 
 
+def test_soft_hyphen_does_not_split_word():
+    assert normalize_for_index("Стри\u00adжева") == "стрижева"
+    assert normalize_for_index("Госу\u00adдарь") == "государь"
+
+
 def test_index_normalization_lowercases_and_collapses_spaces():
     assert normalize_for_index("Сводъ   Законовъ") == "свод законов"
     assert normalize_for_index("Вели-кія и Малыя") == "великия и малыя"

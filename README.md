@@ -18,6 +18,11 @@ RAG по собранию законов Российской империи: OC
 
 Это проверка конвейера, а не замер качества на 20 томах: корпус пока один.
 
+Первый реальный том (1689–1699): **694 страницы**, 692 с текстовым слоем,
+**2 759 чанков**, 2.35 млн знаков, 51 691 дореформенная буква.
+Eval на 5 вопросах: **hit@5 = 1.0**, MRR = 0.733, цитаты = 1.0.
+Это smoke-набор, а не полноценная метрика на объёме.
+
 ## Архитектура
 
 ```mermaid
@@ -58,15 +63,20 @@ python scripts/poc.py
 ## Корпус
 
 Сейчас в `data/samples/1689_crimean.txt` — одна распознанная страница.
-Для реального тома:
+Первый реальный том разобран в `data/vol01` (694 страницы), но в git он не
+попадает: это локальные данные.
 
 ```bash
 # ABBYY FineReader → searchable PDF
-python scripts/pdf_to_pages.py --pdf D:\books\vol01.pdf --out data\vol01
+python scripts/pdf_to_pages.py --pdf docs\vol01.pdf --out data\vol01
 
-# статистика и загрузка в Qdrant
+# проверка страниц
+python scripts/txt_report.py --path data\vol01
+
+# индекс и eval
 set CORPUS_DIR=D:\Projects\imperial-law-rag\data\vol01
-python scripts/build_index.py --qdrant --embedder bge-m3
+python scripts/build_index.py
+python scripts/run_eval.py --json-out data\vol01\eval.json
 ```
 
 Файлы страниц называются `page-0001.txt`, `page-0002.txt` — номер страницы
