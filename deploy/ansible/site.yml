@@ -1,0 +1,10 @@
+---
+# Оба сервиса одной командой:
+#   ansible-playbook -i inventory.ini site.yml
+#
+# Только один:
+#   ansible-playbook -i inventory.ini qdrant.yml
+#   ansible-playbook -i inventory.ini ollama.yml
+
+- import_playbook: qdrant.yml
+- import_playbook: ollama.yml

@@ -17,9 +17,18 @@ SYSTEM_PROMPT = """Ты — историк права, отвечающий по
 3. Не осовременивай смысл молча: если пересказываешь старую норму, помечай это.
 4. Если ответа в фрагментах нет — ответь ровно: НЕДОСТАТОЧНО_ДАННЫХ.
 5. Имена, титулы и названия не переводи и не заменяй.
+6. Устаревшие слова: «языкъ/языки» — пленник/пленники, «животъ» — жизнь,
+   «бить челомъ» — подавать прошение.
+7. Формат: «... побили и взяли пленных [1].» Ссылка обязательна в каждом
+   предложении, где есть факт.
 """
 
 _CITATION = re.compile(r"\[(\d+)\]")
+
+_REPAIR = (
+    "\n\nВ предыдущем ответе не было ссылок [n]. Повтори ответ и обязательно "
+    "добавь ссылку на фрагмент после каждого факта."
+)
 
 
 class RAGPipeline:
@@ -27,6 +36,26 @@ class RAGPipeline:
         self.retriever = retriever
         self.llm = llm
         self.top_k = top_k
+
+    def _generate(
+        self,
+        user_prompt: str,
+        sources_count: int,
+    ) -> tuple[str, bool, list[int]]:
+        text = self.llm.generate(
+            SYSTEM_PROMPT, user_prompt, max_tokens=500, temperature=0.0
+        ).strip()
+        refused = INSUFFICIENT in text
+        citations: list[int] = []
+        if not refused:
+            citations = sorted(
+                {
+                    int(match)
+                    for match in _CITATION.findall(text)
+                    if 1 <= int(match) <= sources_count
+                }
+            )
+        return text, refused, citations
 
     def answer(
         self,
@@ -43,20 +72,15 @@ class RAGPipeline:
             f"<context>\n{context}\n</context>\n\n"
             f"Вопрос: {question}"
         )
-        text = self.llm.generate(
-            SYSTEM_PROMPT, user_prompt, max_tokens=500, temperature=0.0
-        ).strip()
+        text, refused, citations = self._generate(user_prompt, len(retrieved))
 
-        refused = INSUFFICIENT in text
-        citations = []
-        if not refused:
-            citations = sorted(
-                {
-                    int(match)
-                    for match in _CITATION.findall(text)
-                    if 1 <= int(match) <= len(retrieved)
-                }
+        # Модель иногда игнорирует формат. Один повтор, потом оставляем как есть.
+        if not refused and not citations:
+            retry_text, retry_refused, retry_citations = self._generate(
+                user_prompt + _REPAIR, len(retrieved)
             )
+            if not retry_refused:
+                text, refused, citations = retry_text, retry_refused, retry_citations
 
         return Answer(
             text=text,

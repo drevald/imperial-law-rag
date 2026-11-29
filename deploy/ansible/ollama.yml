@@ -1,0 +1,77 @@
+---
+# Установка Ollama с нуля на Debian 13.
+# Запуск: ansible-playbook -i inventory.ini ollama.yml
+
+- name: Ollama on Debian
+  hosts: shire
+  become: true
+  vars:
+    ollama_model: "qwen2.5:3b-instruct-q4_K_M"
+
+  tasks:
+    - name: Base packages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - ca-certificates
+          - zstd
+          - tar
+        state: present
+        update_cache: true
+
+    - name: Download Ollama installer
+      ansible.builtin.get_url:
+        url: https://ollama.com/install.sh
+        dest: /tmp/install-ollama.sh
+        mode: "0755"
+
+    - name: Install Ollama
+      ansible.builtin.command:
+        cmd: sh /tmp/install-ollama.sh
+        creates: /usr/local/bin/ollama
+
+    - name: Service override directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/ollama.service.d
+        state: directory
+        mode: "0755"
+
+    - name: Ollama limits for 4 GB VRAM
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/ollama.service.d/override.conf
+        mode: "0644"
+        content: |
+          [Service]
+          Environment="OLLAMA_NUM_PARALLEL=1"
+          Environment="OLLAMA_MAX_LOADED_MODELS=1"
+          Environment="OLLAMA_KEEP_ALIVE=2m"
+      notify: Restart Ollama
+
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: Enable and start Ollama
+      ansible.builtin.service:
+        name: ollama
+        state: started
+        enabled: true
+
+    - name: List installed models
+      ansible.builtin.command:
+        cmd: runuser -u ollama -- ollama list
+      register: ollama_list
+      changed_when: false
+
+    - name: Pull model
+      ansible.builtin.command:
+        cmd: runuser -u ollama -- ollama pull {{ ollama_model }}
+      when: ollama_model not in ollama_list.stdout
+      register: ollama_pull
+      changed_when: ollama_pull.rc == 0
+
+  handlers:
+    - name: Restart Ollama
+      ansible.builtin.service:
+        name: ollama
+        state: restarted

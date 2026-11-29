@@ -1,0 +1,297 @@
+{
+  "volumes": 34,
+  "pages": 33440,
+  "chars": 116005921,
+  "old_letters": 3277068,
+  "rows": [
+    {
+      "volume": "zakony_1649_1675",
+      "source": "Ros.Zakony.1649-1675.pdf",
+      "pages": 1072,
+      "chars": 3599563,
+      "old_letters": 83657,
+      "empty_pages": [
+        30
+      ]
+    },
+    {
+      "volume": "zakony_1676_1688",
+      "source": "Ros.Zakony.1676-1688.pdf",
+      "pages": 978,
+      "chars": 3360137,
+      "old_letters": 80833,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1689_1699",
+      "source": "Ros.Zakony.1689-1699.pdf",
+      "pages": 694,
+      "chars": 2384601,
+      "old_letters": 51691,
+      "empty_pages": [
+        2,
+        694
+      ]
+    },
+    {
+      "volume": "zakony_1700_1712",
+      "source": "Ros.Zakony.1700-1712.pdf",
+      "pages": 889,
+      "chars": 2996223,
+      "old_letters": 64464,
+      "empty_pages": [
+        883
+      ]
+    },
+    {
+      "volume": "zakony_1713_1719",
+      "source": "Ros.Zakony.1713-1719.pdf",
+      "pages": 782,
+      "chars": 2652801,
+      "old_letters": 111801,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1720_1722",
+      "source": "Ros.Zakony.1720-1722.pdf",
+      "pages": 818,
+      "chars": 2753362,
+      "old_letters": 67727,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1728_1732",
+      "source": "Ros.Zakony.1728-1732.pdf",
+      "pages": 1016,
+      "chars": 3397811,
+      "old_letters": 100270,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1733_1736",
+      "source": "Ros.Zakony.1733-1736.pdf",
+      "pages": 1025,
+      "chars": 3434197,
+      "old_letters": 85246,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1737_1739",
+      "source": "Ros.Zakony.1737-1739.pdf",
+      "pages": 996,
+      "chars": 3357673,
+      "old_letters": 85600,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1740_1743",
+      "source": "Ros.Zakony.1740-1743.pdf",
+      "pages": 991,
+      "chars": 3469909,
+      "old_letters": 86655,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1744_1748",
+      "source": "Ros.Zakony.1744-1748.pdf",
+      "pages": 962,
+      "chars": 3470781,
+      "old_letters": 89672,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1749_1753",
+      "source": "Ros.Zakony.1749-1753.pdf",
+      "pages": 959,
+      "chars": 3479539,
+      "old_letters": 86633,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1758_1762",
+      "source": "Ros.Zakony.1758-1762.pdf",
+      "pages": 1051,
+      "chars": 3775837,
+      "old_letters": 96543,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1762_1765",
+      "source": "Ros.Zakony.1762-1765.pdf",
+      "pages": 1120,
+      "chars": 3931661,
+      "old_letters": 100769,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1765_1766",
+      "source": "Ros.Zakony.1765-1766.pdf",
+      "pages": 1135,
+      "chars": 4007797,
+      "old_letters": 116286,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1767_1769",
+      "source": "Ros.Zakony.1767-1769.pdf",
+      "pages": 1039,
+      "chars": 3682150,
+      "old_letters": 119118,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1770_1774",
+      "source": "Ros.Zakony.1770-1774.pdf",
+      "pages": 1083,
+      "chars": 3886682,
+      "old_letters": 107021,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1775_1780",
+      "source": "Ros.Zakony.1775-1780.pdf",
+      "pages": 1044,
+      "chars": 3672813,
+      "old_letters": 102139,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1781_1783",
+      "source": "Ros.Zakony.1781-1783.pdf",
+      "pages": 1072,
+      "chars": 3730054,
+      "old_letters": 99698,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1784_1788",
+      "source": "Ros.Zakony.1784-1788.pdf",
+      "pages": 1175,
+      "chars": 4086703,
+      "old_letters": 118094,
+      "empty_pages": [
+        1161,
+        1171
+      ]
+    },
+    {
+      "volume": "zakony_1789_1796",
+      "source": "Ros.Zakony.1789-1796.pdf",
+      "pages": 974,
+      "chars": 3442393,
+      "old_letters": 96740,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1796_1798",
+      "source": "Ros.Zakony.1796-1798.pdf",
+      "pages": 872,
+      "chars": 2996241,
+      "old_letters": 76962,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1798_1799",
+      "source": "Ros.Zakony.1798-1799.pdf",
+      "pages": 932,
+      "chars": 3259067,
+      "old_letters": 89472,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1800_1801",
+      "source": "Ros.Zakony.1800-1801.pdf",
+      "pages": 880,
+      "chars": 3109982,
+      "old_letters": 85907,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1802_1803",
+      "source": "Ros.Zakony.1802-1803.pdf",
+      "pages": 1206,
+      "chars": 4146417,
+      "old_letters": 115203,
+      "empty_pages": [
+        1199
+      ]
+    },
+    {
+      "volume": "zakony_1804_1805",
+      "source": "Ros.Zakony.1804-1805.pdf",
+      "pages": 1351,
+      "chars": 4658789,
+      "old_letters": 132966,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1815_1816",
+      "source": "Ros.Zakony.1815-1816.pdf",
+      "pages": 1168,
+      "chars": 4052825,
+      "old_letters": 153036,
+      "empty_pages": [
+        1163,
+        1166
+      ]
+    },
+    {
+      "volume": "zakony_1817",
+      "source": "Ros.Zakony.1817.pdf",
+      "pages": 959,
+      "chars": 3278874,
+      "old_letters": 134547,
+      "empty_pages": [
+        1
+      ]
+    },
+    {
+      "volume": "zakony_1818",
+      "source": "Ros.Zakony.1818.pdf",
+      "pages": 672,
+      "chars": 2311158,
+      "old_letters": 64072,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1819",
+      "source": "Ros.Zakony.1819.pdf",
+      "pages": 734,
+      "chars": 2513554,
+      "old_letters": 107259,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1820_1821",
+      "source": "Ros.Zakony.1820-1821.pdf",
+      "pages": 983,
+      "chars": 3394090,
+      "old_letters": 95486,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1822_1823",
+      "source": "Ros.Zakony.1822-1823.pdf",
+      "pages": 1354,
+      "chars": 4622833,
+      "old_letters": 128697,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1824",
+      "source": "Ros.Zakony.1824.pdf",
+      "pages": 693,
+      "chars": 2417139,
+      "old_letters": 67521,
+      "empty_pages": []
+    },
+    {
+      "volume": "zakony_1825",
+      "source": "Ros.Zakony.1825.pdf",
+      "pages": 761,
+      "chars": 2672265,
+      "old_letters": 75283,
+      "empty_pages": []
+    }
+  ]
+}

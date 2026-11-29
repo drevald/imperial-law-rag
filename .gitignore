@@ -6,5 +6,6 @@ __pycache__/
 work/
 data/pages/
 data/vol*/
+data/zakony_*/
 docs/*.pdf
 eval-results.json

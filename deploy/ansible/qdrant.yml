@@ -1,0 +1,50 @@
+---
+# Qdrant в Docker на Debian 13.
+# Требуется коллекция community.docker:
+#   ansible-galaxy collection install community.docker
+
+- name: Qdrant in Docker
+  hosts: shire
+  become: true
+  vars:
+    qdrant_version: "v1.12.4"
+    qdrant_dir: /opt/qdrant
+
+  tasks:
+    - name: Docker packages
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - python3-docker
+        state: present
+        update_cache: true
+
+    - name: Enable Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Add denis to docker group
+      ansible.builtin.user:
+        name: denis
+        groups: docker
+        append: true
+
+    - name: Qdrant storage directory
+      ansible.builtin.file:
+        path: "{{ qdrant_dir }}/storage"
+        state: directory
+        mode: "0755"
+
+    - name: Qdrant container
+      community.docker.docker_container:
+        name: qdrant
+        image: "qdrant/qdrant:{{ qdrant_version }}"
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "127.0.0.1:6333:6333"
+          - "127.0.0.1:6334:6334"
+        volumes:
+          - "{{ qdrant_dir }}/storage:/qdrant/storage"
