@@ -16,6 +16,7 @@ class Settings:
     llm_timeout: float = 120.0
     embedding_backend: str = "hash"
     store_backend: str = "memory"
+    qdrant_use_existing: bool = False
     qdrant_url: str = "http://localhost:6333"
     qdrant_collection: str = "imperial_law"
     top_k: int = 5
@@ -32,6 +33,7 @@ def load_settings() -> Settings:
         llm_api_key=env.get("LLM_API_KEY", Settings.llm_api_key),
         embedding_backend=env.get("EMBEDDING_BACKEND", Settings.embedding_backend),
         store_backend=env.get("STORE_BACKEND", Settings.store_backend),
+        qdrant_use_existing=env.get("QDRANT_USE_EXISTING", "0") == "1",
         qdrant_url=env.get("QDRANT_URL", Settings.qdrant_url),
         qdrant_collection=env.get("QDRANT_COLLECTION", Settings.qdrant_collection),
         top_k=int(env.get("TOP_K", Settings.top_k)),

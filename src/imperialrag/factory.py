@@ -57,18 +57,33 @@ def build_pipeline(
     offline: bool = True,
 ) -> tuple[RAGPipeline, list[Chunk]]:
     settings = settings or load_settings()
-    chunks = load_chunks(settings.corpus_dir)
-    if not chunks:
-        raise RuntimeError(f"Корпус пуст: {settings.corpus_dir}")
-
     embedder = build_embedder(settings.embedding_backend)
-    vectors = embedder.embed_documents([chunk.embed_text for chunk in chunks])
 
     if settings.store_backend == "qdrant":
         store = QdrantStore(settings.qdrant_url, settings.qdrant_collection, embedder.dim)
+        if settings.qdrant_use_existing:
+            chunks = store.all_chunks()
+            if not chunks:
+                raise RuntimeError(
+                    f"Коллекция {settings.qdrant_collection} пуста. "
+                    "Сначала запусти scripts/index_corpus.py"
+                )
+        else:
+            chunks = load_chunks(settings.corpus_dir)
+            store.upsert(
+                chunks,
+                embedder.embed_documents([chunk.embed_text for chunk in chunks]),
+            )
     else:
+        chunks = load_chunks(settings.corpus_dir)
         store = InMemoryStore()
-    store.upsert(chunks, vectors)
+        store.upsert(
+            chunks,
+            embedder.embed_documents([chunk.embed_text for chunk in chunks]),
+        )
+
+    if not chunks:
+        raise RuntimeError(f"Корпус пуст: {settings.corpus_dir}")
 
     retriever = HybridRetriever(store, embedder, chunks=chunks)
 
