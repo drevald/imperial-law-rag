@@ -29,13 +29,16 @@ def main() -> None:
     print(answer.text)
 
     print("\nИсточники:")
-    for number, hit in enumerate(answer.sources, start=1):
-        chunk = hit.chunk
-        article = f", ст. {chunk.article}" if chunk.article else ""
-        print(f"  [{number}] {chunk.volume}, стр. {chunk.page}{article}")
-        print(f"      {chunk.text[:220]}")
-        if args.modern:
-            print(f"      Совр.: {modernize_spelling(chunk.text)[:220]}")
+    if answer.refused:
+        print("  нет релевантных фрагментов")
+    else:
+        for number, hit in enumerate(answer.sources, start=1):
+            chunk = hit.chunk
+            article = f", ст. {chunk.article}" if chunk.article else ""
+            print(f"  [{number}] {chunk.volume}, стр. {chunk.page}{article}")
+            print(f"      {chunk.text[:220]}")
+            if args.modern:
+                print(f"      Совр.: {modernize_spelling(chunk.text)[:220]}")
 
 
 if __name__ == "__main__":

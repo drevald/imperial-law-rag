@@ -38,3 +38,20 @@ def test_broken_word_is_repaired():
     page = Page(volume="vol", page=1, text="Царскаго Величе. ства подданнаго")
     chunks = chunk_page(page)
     assert "Величества" in chunks[0].text
+
+
+def test_law_header_starts_new_chunk():
+    page = Page(
+        volume="vol",
+        page=1,
+        text=(
+            "Колонтитул 1689\n"
+            "хвост предыдущего закона.\n"
+            "1340. — Іюня 19. Похвальная грамота\n"
+            "Князю Василію Васильевичу Голицыну."
+        ),
+    )
+    chunks = chunk_page(page)
+    assert any(chunk.text.startswith("1340.") for chunk in chunks)
+    law_chunk = next(chunk for chunk in chunks if chunk.text.startswith("1340."))
+    assert "Похвальная грамота" in law_chunk.text

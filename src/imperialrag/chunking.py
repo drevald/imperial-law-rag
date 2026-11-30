@@ -7,6 +7,9 @@ import re
 from .models import Chunk, Page
 
 _ARTICLE = re.compile(r"^\s*(?:Ст\.|Статья)\s*([0-9]+[а-яА-Я]?)\b", re.IGNORECASE)
+_LAW_HEADER = re.compile(
+    r"^\s*(\d{1,4})\.\s*[—–-]\s*([А-Яа-яЁёѢѣІіѲѳѴѵ]+)\s+(\d{1,2})\b"
+)
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 # OCR иногда рвёт слово точкой: «Величе. ства». Склеиваем, если дальше строчная.
 _BROKEN_WORD = re.compile(r"([А-Яа-яЁёѢѣІіѲѳѴѵ]{3,})\.\s+([а-яёѣіѳѵ]{2,5})\b")
@@ -73,6 +76,12 @@ def chunk_page(page: Page, max_chars: int = 1000, overlap: int = 150) -> list[Ch
         if marker:
             flush()
             article = marker.group(1)
+            current = line
+            continue
+
+        # «1340. — Іюня 19.» — заголовок закона, а не продолжение предыдущего.
+        if _LAW_HEADER.match(line):
+            flush()
             current = line
             continue
 
