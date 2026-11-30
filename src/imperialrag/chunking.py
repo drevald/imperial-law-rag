@@ -10,6 +10,12 @@ _ARTICLE = re.compile(r"^\s*(?:Ст\.|Статья)\s*([0-9]+[а-яА-Я]?)\b", 
 _LAW_HEADER = re.compile(
     r"^\s*(\d{1,4})\.\s*[—–-]\s*([А-Яа-яЁёѢѣІіѲѳѴѵ]+)\s+(\d{1,2})\b"
 )
+
+if _LAW_HEADER.match(line):
+    flush()
+    current = line
+    continue
+
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 # OCR иногда рвёт слово точкой: «Величе. ства». Склеиваем, если дальше строчная.
 _BROKEN_WORD = re.compile(r"([А-Яа-яЁёѢѣІіѲѳѴѵ]{3,})\.\s+([а-яёѣіѳѵ]{2,5})\b")
