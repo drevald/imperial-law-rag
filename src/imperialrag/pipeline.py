@@ -21,9 +21,14 @@ SYSTEM_PROMPT = """Ты — историк права, отвечающий по
    «бить челомъ» — подавать прошение.
 7. Формат: «... побили и взяли пленных [1].» Ссылка обязательна в каждом
    предложении, где есть факт.
+8. В ПСЗ запись вида «1340. — Іюня 19.» — это номер закона и дата, а не год.
+   Год смотри в колонтитуле (например, 1689). Не называй номер закона годом.
 """
 
 _CITATION = re.compile(r"\[(\d+)\]")
+_LAW_HEADER = re.compile(
+    r"(\d{1,4})\.\s*[—–-]\s*([А-Яа-яЁё]+)\s+(\d{1,2})\b"
+)
 
 _REPAIR = (
     "\n\nВ предыдущем ответе не было ссылок [n]. Повтори ответ и обязательно "
@@ -95,7 +100,9 @@ def _build_context(chunks: list[RetrievedChunk]) -> str:
     for number, retrieved in enumerate(chunks, start=1):
         chunk = retrieved.chunk
         article = f" ст. {chunk.article}" if chunk.article else ""
+        law = _LAW_HEADER.search(chunk.text)
+        law_info = f" law={law.group(1)} date={law.group(2)} {law.group(3)}" if law else ""
         parts.append(
-            f"[{number}] doc={chunk.volume} p={chunk.page}{article}\n{chunk.text}"
+            f"[{number}] doc={chunk.volume} p={chunk.page}{article}{law_info}\n{chunk.text}"
         )
     return "\n\n".join(parts)
